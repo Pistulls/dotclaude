@@ -1,0 +1,12 @@
+{
+  "extraKnownMarketplaces": {
+    "dotclaude": {
+      "source": { "source": "github", "repo": "Pistulls/dotclaude" }
+    }
+  },
+  "enabledPlugins": {
+    "conventions@dotclaude": true,
+    "hooks@dotclaude": true,
+    "workflows@dotclaude": true
+  }
+}

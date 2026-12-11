@@ -1,0 +1,6 @@
+{
+  "name": "workflows",
+  "author": { "name": "Pistulls" },
+  "version": "0.1.0",
+  "description": "Slash commands and agents for day-to-day workflows"
+}

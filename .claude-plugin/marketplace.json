@@ -1,0 +1,24 @@
+{
+  "name": "dotclaude",
+  "owner": { "name": "Pistulls" },
+  "metadata": {
+    "description": "Personal skills, hooks and workflows shared across my repos"
+  },
+  "plugins": [
+    {
+      "name": "conventions",
+      "source": "./plugins/conventions",
+      "description": "Coding conventions packaged as skills"
+    },
+    {
+      "name": "hooks",
+      "source": "./plugins/hooks",
+      "description": "Guard-rail hooks (e.g. keep agents out of .env files)"
+    },
+    {
+      "name": "workflows",
+      "source": "./plugins/workflows",
+      "description": "Slash commands and agents for day-to-day workflows"
+    }
+  ]
+}
