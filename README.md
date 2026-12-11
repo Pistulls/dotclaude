@@ -8,7 +8,7 @@ across all my repos. It's public so any agent can fetch it, but it's tuned for m
 | Plugin | Contains |
 |---|---|
 | `conventions` | Skills: `architecture-design` |
-| `hooks` | Guard-rail hooks (none yet) |
+| `hooks` | `pkg-guard`: pnpm supply-chain guard (see below) |
 | `workflows` | Slash commands and agents (none yet) |
 
 Plus `global/CLAUDE.md`, instructions that apply on every repo on my machines.
@@ -24,6 +24,23 @@ Pull updates with:
 ```
 /plugin marketplace update dotclaude
 ```
+
+## pkg-guard
+
+Enabled with the `hooks` plugin. It only acts in pnpm projects (a `pnpm-lock.yaml` or
+`pnpm-workspace.yaml` in the configured dir) and stays silent everywhere else.
+
+- **Blocks** npm/npx/yarn/bun installs, `pnpm dlx`, command-line overrides of
+  `minimumReleaseAge`/`allowBuilds`, hand edits to `pnpm-lock.yaml`, and any package on the repo's deny list.
+- **Asks** before `pnpm add/update/install <pkg>`, pnpm/npm config changes, and edits to manifests,
+  `pnpm-workspace.yaml`, `.npmrc`, `.claude/settings*.json`, `.claude/hooks/` or `.claude/pkg-guard.conf`.
+- **Audits** after pnpm dependency commands and on Stop when dependency files changed. High/critical advisories
+  always block. Moderate and lower block only when a fix is installable under `minimumReleaseAge`.
+
+Optional per-repo config: copy `templates/pkg-guard.conf` to `.claude/pkg-guard.conf`
+(`dir`, `deny_packages`, `deny_reason`). Needs `jq`, `git` and `pnpm`.
+
+Manual check, from a repo root: `<path-to-dotclaude>/plugins/hooks/hooks/scripts/pkg-guard.sh audit`.
 
 ## Use on a machine (global CLAUDE.md)
 
