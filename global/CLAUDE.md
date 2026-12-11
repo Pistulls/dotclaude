@@ -9,7 +9,7 @@ Keep this short: put language- or task-specific guidance in skills instead.
 
 ## Architecture design
 
-When asked to design or document a system architecture before writing code, or when a repo has a `Design/` folder of area docs and `.drawio` diagrams, load the `architecture-design` skill (from the `conventions` plugin) and follow it. In short:
+When asked to design or document a system architecture before writing code, or when a repo has a `Design/` folder of area docs and `.drawio` diagrams, load the `architecture-design` skill (`/pistulls:architecture-design`) and follow it. In short:
 
 - Work one area at a time, at the user's pace. The user makes every decision: recommend, then wait for a go-ahead before recording. Nothing is a decision until the user has confirmed it.
 - Each area has `README.md` (status, index, links), `design.md` (decisions and diagrams), `open.md` (open questions and options), `spec.md` (domain facts, kept up to date; when background is missing, ask for it and summarise the answer here; spec is a guiding first step, not decisions) and `archive.md` (options not taken).

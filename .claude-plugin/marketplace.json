@@ -6,19 +6,9 @@
   },
   "plugins": [
     {
-      "name": "conventions",
-      "source": "./plugins/conventions",
-      "description": "Coding conventions packaged as skills"
-    },
-    {
-      "name": "hooks",
-      "source": "./plugins/hooks",
-      "description": "Guard-rail hooks (e.g. keep agents out of .env files)"
-    },
-    {
-      "name": "workflows",
-      "source": "./plugins/workflows",
-      "description": "Slash commands and agents for day-to-day workflows"
+      "name": "pistulls",
+      "source": "./plugins/pistulls",
+      "description": "My skills, commands and guard-rail hooks"
     }
   ]
 }

@@ -1,6 +1,0 @@
-{
-  "name": "hooks",
-  "author": { "name": "Pistulls" },
-  "version": "0.2.0",
-  "description": "Guard-rail hooks shared across repos: pkg-guard (pnpm supply chain)"
-}

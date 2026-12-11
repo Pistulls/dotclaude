@@ -5,11 +5,13 @@ across all my repos. It's public so any agent can fetch it, but it's tuned for m
 
 ## What's in here
 
-| Plugin | Contains |
+Everything is one plugin, `pistulls`, so every skill and command is `/pistulls:<name>`.
+
+| Kind | What |
 |---|---|
-| `conventions` | Skills: `architecture-design` |
-| `hooks` | `pkg-guard`: pnpm supply-chain guard (see below) |
-| `workflows` | Slash commands and agents (none yet) |
+| Skills | `architecture-design`: `/pistulls:architecture-design` |
+| Commands | (none yet) |
+| Hooks | `pkg-guard`: pnpm supply-chain guard (see below) |
 
 Plus `global/CLAUDE.md`, instructions that apply on every repo on my machines.
 
@@ -27,7 +29,7 @@ Pull updates with:
 
 ## pkg-guard
 
-Enabled with the `hooks` plugin. It only acts in pnpm projects (a `pnpm-lock.yaml` or
+Part of the `pistulls` plugin. It only acts in pnpm projects (a `pnpm-lock.yaml` or
 `pnpm-workspace.yaml` in the configured dir) and stays silent everywhere else.
 
 - **Blocks** npm/npx/yarn/bun installs, `pnpm dlx`, command-line overrides of
@@ -40,7 +42,7 @@ Enabled with the `hooks` plugin. It only acts in pnpm projects (a `pnpm-lock.yam
 Optional per-repo config: copy `templates/pkg-guard.conf` to `.claude/pkg-guard.conf`
 (`dir`, `deny_packages`, `deny_reason`). Needs `jq`, `git` and `pnpm`.
 
-Manual check, from a repo root: `<path-to-dotclaude>/plugins/hooks/hooks/scripts/pkg-guard.sh audit`.
+Manual check, from a repo root: `<path-to-dotclaude>/plugins/pistulls/hooks/scripts/pkg-guard.sh audit`.
 
 ## Set up a machine (every repo, plus global CLAUDE.md)
 
@@ -50,12 +52,12 @@ git clone git@github.com:Pistulls/dotclaude.git ~/Dev/dotclaude
 ```
 
 `install.sh` symlinks `global/CLAUDE.md` to `~/.claude/CLAUDE.md`, then adds the dotclaude marketplace to
-`~/.claude/settings.json` and enables every plugin in `marketplace.json`. Other settings are left alone,
+`~/.claude/settings.json` and enables the plugins in `marketplace.json` (just `pistulls`). Other settings are left alone,
 a plugin you've set to `false` stays off, and anything it replaces is backed up first. Safe to re-run,
 e.g. after adding a plugin. Needs `jq`. Then start a new Claude Code session and accept the install prompt.
 
-Plugin skills are namespaced: `/conventions:architecture-design`. To try local edits before pushing:
-`claude --plugin-dir ~/Dev/dotclaude/plugins/conventions`.
+Skills are namespaced by the plugin name: `/pistulls:architecture-design`. To try local edits before pushing:
+`claude --plugin-dir ~/Dev/dotclaude/plugins/pistulls`.
 
 ## Layout
 
@@ -73,8 +75,11 @@ templates/                        files to copy into projects
 
 ## Adding things
 
-- **Skill:** `plugins/conventions/skills/<name>/SKILL.md` with `name` and a specific `description` frontmatter.
-- **Command:** `plugins/workflows/commands/<name>.md`, available as `/<name>`.
-- **Hook:** add to `plugins/hooks/hooks/hooks.json` and put the script in `hooks/scripts/` (make it executable).
+All under `plugins/pistulls/`; bump `version` in `.claude-plugin/plugin.json` when you change something.
+
+- **Skill:** `skills/<name>/SKILL.md` with `name` and a specific `description` frontmatter → `/pistulls:<name>`.
+- **Command:** `commands/<name>.md` → `/pistulls:<name>`.
+- **Agent:** `agents/<name>.md`.
+- **Hook:** add to `hooks/hooks.json` and put the script in `hooks/scripts/` (make it executable).
 
 This repo is public: no secrets, internal hostnames or client/project names.
