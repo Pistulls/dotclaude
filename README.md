@@ -42,12 +42,20 @@ Optional per-repo config: copy `templates/pkg-guard.conf` to `.claude/pkg-guard.
 
 Manual check, from a repo root: `<path-to-dotclaude>/plugins/hooks/hooks/scripts/pkg-guard.sh audit`.
 
-## Use on a machine (global CLAUDE.md)
+## Set up a machine (every repo, plus global CLAUDE.md)
 
 ```bash
-git clone git@github.com:Pistulls/dotclaude.git ~/dev/dotclaude
-~/dev/dotclaude/install.sh
+git clone git@github.com:Pistulls/dotclaude.git ~/Dev/dotclaude
+~/Dev/dotclaude/install.sh
 ```
+
+`install.sh` symlinks `global/CLAUDE.md` to `~/.claude/CLAUDE.md`, then adds the dotclaude marketplace to
+`~/.claude/settings.json` and enables every plugin in `marketplace.json`. Other settings are left alone,
+a plugin you've set to `false` stays off, and anything it replaces is backed up first. Safe to re-run,
+e.g. after adding a plugin. Needs `jq`. Then start a new Claude Code session and accept the install prompt.
+
+Plugin skills are namespaced: `/conventions:architecture-design`. To try local edits before pushing:
+`claude --plugin-dir ~/Dev/dotclaude/plugins/conventions`.
 
 ## Layout
 
@@ -59,7 +67,7 @@ plugins/<name>/
   commands/*.md                   slash commands
   agents/*.md                     subagents
   hooks/hooks.json                hooks; scripts use ${CLAUDE_PLUGIN_ROOT}
-global/CLAUDE.md                  symlinked to ~/.claude/CLAUDE.md
+global/CLAUDE.md                  symlinked to ~/.claude/CLAUDE.md by install.sh
 templates/                        files to copy into projects
 ```
 
