@@ -27,7 +27,7 @@ An architecture is designed incrementally, one area at a time, at the user's pac
 ```
 Design/
   README.md            Source of truth: goal, scope, criteria, decision one-liners, areas table, overview diagram
-  architecture.drawio  Top-level diagram: decisions only
+  architecture.drawio  Top-level diagram: Full, Stack and Shape pages, assembled from the areas' pages
   conventions.md       This project's copy of these rules (optional)
   scope.md             What is out of scope for the whole system
   images/              Exported SVG snapshots of every diagram page
@@ -37,7 +37,7 @@ Design/
     open.md            Open questions with the options in play and their trade-offs
     spec.md            Background on the problem domain: facts, limits, examples, costs
     archive.md         Options considered and not taken, each linked to the decision that rejected it
-    <area>.drawio      Diagram source: a Simple page and a Details page
+    <area>.drawio      Diagram source: Full, Stack and Shape pages
     <sub-area>/        Same files as an area, one level down (see Sub-areas)
 ```
 
@@ -47,9 +47,9 @@ A new area starts with `README.md` and `spec.md` (see Starting a new area). Crea
 
 | File | Contains | Never contains |
 |---|---|---|
-| Top-level `README.md` | One line per decision, linking to the area's `design.md#<id>`; areas table with status; overview diagram | Alternatives, trade-offs, reasoning |
+| Top-level `README.md` | One line per decision, linking to the area's `design.md#<id>`; areas table with status; top-level Full, Stack and Shape diagrams | Alternatives, trade-offs, reasoning |
 | `<area>/README.md` | `Status: **In discussion.** N decisions made. Open: ...`; files table; "Links to other areas" | Decisions or options |
-| `<area>/design.md` | Decisions (format below), Simple and Details diagrams | Options still open |
+| `<area>/design.md` | Decisions (format below), Full, Stack and Shape diagrams, the Full page's lettered notes | Options still open |
 | `<area>/open.md` | Each open question: options, trade-offs, costs, your recommendation | Decided content |
 | `<area>/spec.md` | Concise bullets or tables under category headings: the problem, platform facts and limits, costs | Decisions, opinions |
 | `<area>/archive.md` | Rejected options: "Rejected by [ID](design.md#...)", what it was, main points | Options that were never viable |
@@ -97,19 +97,19 @@ The branched agent:
 2. **Explore.** Research the question and put the options in `open.md` with costs and trade-offs against the criteria. Answer follow-up questions in chat, adding new facts to `spec.md`.
 3. **Narrow.** When the user rules options out, record that as a decision (for example "hosting shortlist is A or B"), move the rejected options to `archive.md`, and keep `open.md` focused on what's left.
 4. **Decide.** On the user's go-ahead, write the decision in `design.md`, remove the question from `open.md`, archive the options not taken, and update the area status line.
-5. **Draw.** Update the area's `.drawio` (Simple and Details pages) and re-export.
+5. **Draw.** Update the area's `.drawio` (Full, Stack and Shape pages) and re-export.
 6. **Roll up** with the checklist below.
 
 When a decision changes an earlier one's consequences (for example a later decision provides what an earlier one lacked), edit the earlier consequence to point at the new decision.
 
 ### Sub-areas
 
-Split an area into sub-areas when the user asks, or suggest it when an area has grown too big for one Details diagram or its open questions are really separate topics (for example auth inside the web front end).
+Split an area into sub-areas when the user asks, or suggest it when an area's Stack page is too crowded to read at a glance or its open questions are really separate topics (for example auth inside the web front end).
 
 - A sub-area is a folder inside its area with the same files: `README.md`, `design.md`, `open.md`, `spec.md`, `archive.md`, `<sub-area>.drawio`. Its images go in the same top-level `images/` folder, named `<area>-<sub-area>-<page>.svg`.
 - Its decision IDs get their own prefix (for example `AUTH-1`), listed in the parent area's README.
 - The parent area's README lists each sub-area, with its status, in its files table.
-- **Rolling up goes one level at a time.** A sub-area decision gets a one-line summary in the parent area's `design.md`, linking down to it, and the parent area's Details diagram shows the sub-area's Simple page content. It reaches the top-level README and diagram only if it shows at that level.
+- **Rolling up goes one level at a time.** A sub-area decision gets a one-line summary in the parent area's `design.md`, linking down to it, and each of the parent area's pages is rebuilt from the sub-area's page of the same name (Full from Full, Stack from Stack, Shape from Shape). It reaches the top-level README only if it shows at that level; the top-level diagram pages are rebuilt from the parent area's pages in the same way.
 
 ### Roll-up checklist (every decision)
 
@@ -117,30 +117,41 @@ Split an area into sub-areas when the user asks, or suggest it when an area has 
 
 - [ ] One-line summary in the level above, linking to `<area>/design.md#<id>`
 - [ ] Status updated in the area's README and in the level above's areas table
-- [ ] The level above's diagram rebuilt if the decision shows there (it is assembled from each area's or sub-area's Simple page)
+- [ ] The level above's Full, Stack and Shape pages rebuilt, each from the same page of every area or sub-area below it (a decision may change only the Full page)
 - [ ] Cross-area effects noted under "Links to other areas" in each affected area README
 - [ ] All diagram pages re-exported; every relative link and anchor still resolves
 - [ ] Committed
 
 ## Diagrams
 
-Each area `.drawio` has two pages:
+Every level (the top level, each area, each sub-area) has one `.drawio` file with three pages, in this order. Each page shows the same system at a different level of detail:
 
-- **Simple:** three to five boxes naming the technology choices and how the parts connect. The top-level `architecture.drawio` reuses this page, so keep it at overview level.
-- **Details:** everything decided so far: cloud boundaries, networks, services with icons, labelled connections citing decision IDs, costs, the local-dev equivalent, and a key.
+| Page | Shows | Leaves out |
+|---|---|---|
+| **Full** | Everything decided so far, as much detail as it needs, with no size limit: cloud and network boundaries, every service with its icon and technology, every connection labelled with what flows and the decision ID, the local-dev equivalent, and a key | Written notes: mark each point that needs explaining with a letter (A, B, C) and explain it in `design.md` |
+| **Stack** | The same structure, simplified: each module's name and technology, the core relationships, and the wrapping areas (cloud, network, area boundaries). Parts that differ only by technology stay separate, for example two services on different stacks are two boxes | Repeated or secondary connections between the same modules (draw one arrow for the relationship), ports, protocols, costs, notes |
+| **Shape** | Only the key pieces, each with a name, and arrows for how they relate, inside the same wrapping areas. Parts that are separate on the Stack page only because of their technology merge into one box | Technology, icons, connection labels beyond a short verb |
 
-Style: solid lines and borders for decided; dashed for open, example or not designed yet. A key on every Details page. Decision IDs in labels.
+Style, on every page: solid lines and borders for decided; dashed for open, example or not designed yet. A key on every Full page. Decision IDs in labels on the Full page only.
 
-The top-level diagram puts each area's Simple page content side by side, with each area box linked to its area README.
+**Lettered notes.** Under the Full diagram in `design.md`, explain each letter in a table (`| Note | Meaning |`). Letters restart at A on each level's Full page. When a child's Full content is copied into the level above, its letters get the child's prefix (for example `AUTH-A`) and the level above's table links to the child's table instead of repeating it.
 
-Embed every page in Markdown as an exported SVG, in the area's `design.md`:
+**Each level is built from the same page of the level below.** The top-level Full page puts every area's Full page content side by side, the top-level Stack page every area's Stack page, and the top-level Shape page every area's Shape page. An area's pages do the same with its sub-areas' pages, next to the area's own parts. Each child's content sits in a wrapping box labelled with the child's name and linked to its README. So a reader drills down by opening a child's diagram at the same page, or moves to a less detailed page at the same level.
+
+Embed every page in Markdown as an exported SVG, in the area's `design.md` (the top level's go in `Design/README.md`):
 
 ```markdown
-![Web front end: simple](../images/frontend-simple.svg)
+![Web front end: full](../images/frontend-full.svg)
 
-![Web front end: details](../images/frontend-details.svg)
+| Note | Meaning |
+|---|---|
+| A | ... |
 
-Source diagram: [frontend.drawio](frontend.drawio) (pages: Simple, Details)
+![Web front end: stack](../images/frontend-stack.svg)
+
+![Web front end: shape](../images/frontend-shape.svg)
+
+Source diagram: [frontend.drawio](frontend.drawio) (pages: Full, Stack, Shape)
 ```
 
 How to build, export and check diagrams: [drawio.md](drawio.md).
@@ -157,6 +168,8 @@ How to build, export and check diagrams: [drawio.md](drawio.md).
 | Guessing at missing context (traffic, users, constraints) to make a recommendation | Ask the user, then summarise the answer into `spec.md` |
 | Updating an area but not the top level | Run the roll-up checklist |
 | Drawing the next area before the user asks | Draw only what's decided or asked for |
+| Writing explanations on a diagram | Mark the spot with a letter on the Full page; explain it in the notes table in `design.md` |
+| Putting technology or extra arrows on the Shape page | Names and one arrow per relationship; merge parts that differ only by technology |
 | Exporting without looking at the render | Export a PNG and read it; fix overlaps before committing |
 | Archiving an option that was never possible | Delete it |
 | Raising implementation details as open questions | Leave them for implementation planning |

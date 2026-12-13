@@ -1,6 +1,6 @@
 {
   "name": "pistulls",
   "author": { "name": "Pistulls" },
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "My skills, commands and guard-rail hooks: architecture-design, pkg-guard (pnpm supply chain)"
 }
