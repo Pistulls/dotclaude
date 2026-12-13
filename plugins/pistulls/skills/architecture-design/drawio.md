@@ -20,6 +20,28 @@ A `.drawio` file is plain XML: one `<diagram name="...">` per page (`Full`, `Sta
 
 Check unfamiliar `resIcon` names with `search_shapes` or by rendering: an unknown name renders as an empty square (for example `simple_storage_service` is wrong; `s3` is right).
 
+### External boxes
+
+A connection point (something owned by another area) uses a style of its own, distinct from decided (solid) and open (dashed): grey fill, grey text, no icon, label `<Owner>: <element>`.
+
+```
+rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#666666;
+```
+
+Give it the id `ext-<owner>-<element>` (for example `ext-backend-orders-api`), so the join can find it. Add it to the key.
+
+### Joining child pages into a parent page
+
+Build the parent page with a script (scratch space), from the child `.drawio` files:
+
+1. Copy each child page's cells, prefixing every id with the child's name (`frontend-`) so ids stay unique. Skip each page's `0` and `1` cells.
+2. For each `ext-<owner>-<element>` box, find the owner's real cell, point every edge's `source` or `target` at it, and delete the external box. Leave the box if the owner isn't at this level.
+3. Where two children show the same element, keep one cell and repoint the other's edges to it.
+4. Merge shared group cells (account, VPC, subnet) into one, reparenting their children.
+5. Lay out again: set new geometry for every vertex rather than keeping each child's coordinates. Edges with no fixed waypoints reroute themselves.
+
+Then check the render (below) for arrows that cross the whole page: they usually mean two connected parts should sit closer.
+
 ### Linking a box to its area (diagrams built from the level below)
 
 Wrap the cell in a `UserObject` with a `link`:

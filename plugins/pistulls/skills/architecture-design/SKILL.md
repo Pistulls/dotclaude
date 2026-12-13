@@ -27,7 +27,7 @@ An architecture is designed incrementally, one area at a time, at the user's pac
 ```
 Design/
   README.md            Source of truth: goal, scope, criteria, decision one-liners, areas table, overview diagram
-  architecture.drawio  Top-level diagram: Full, Stack and Shape pages, assembled from the areas' pages
+  architecture.drawio  Top-level diagram: Full, Stack and Shape pages, each joining the areas' pages into one
   conventions.md       This project's copy of these rules (optional)
   scope.md             What is out of scope for the whole system
   images/              Exported SVG snapshots of every diagram page
@@ -109,7 +109,7 @@ Split an area into sub-areas when the user asks, or suggest it when an area's St
 - A sub-area is a folder inside its area with the same files: `README.md`, `design.md`, `open.md`, `spec.md`, `archive.md`, `<sub-area>.drawio`. Its images go in the same top-level `images/` folder, named `<area>-<sub-area>-<page>.svg`.
 - Its decision IDs get their own prefix (for example `AUTH-1`), listed in the parent area's README.
 - The parent area's README lists each sub-area, with its status, in its files table.
-- **Rolling up goes one level at a time.** A sub-area decision gets a one-line summary in the parent area's `design.md`, linking down to it, and each of the parent area's pages is rebuilt from the sub-area's page of the same name (Full from Full, Stack from Stack, Shape from Shape). It reaches the top-level README only if it shows at that level; the top-level diagram pages are rebuilt from the parent area's pages in the same way.
+- **Rolling up goes one level at a time.** A sub-area decision gets a one-line summary in the parent area's `design.md`, linking down to it, and each of the parent area's pages is rebuilt by joining the sub-area's page of the same name into it (see [Each level joins its children](#each-level-joins-its-children-into-one-diagram)). It reaches the top-level README only if it shows at that level; the top-level diagram pages are rebuilt from the parent area's pages in the same way.
 
 ### Roll-up checklist (every decision)
 
@@ -117,8 +117,8 @@ Split an area into sub-areas when the user asks, or suggest it when an area's St
 
 - [ ] One-line summary in the level above, linking to `<area>/design.md#<id>`
 - [ ] Status updated in the area's README and in the level above's areas table
-- [ ] The level above's Full, Stack and Shape pages rebuilt, each from the same page of every area or sub-area below it (a decision may change only the Full page)
-- [ ] Cross-area effects noted under "Links to other areas" in each affected area README
+- [ ] Cross-area effects noted under "Links to other areas" in each affected area README, and as connection points on both areas' diagrams
+- [ ] The level above's Full, Stack and Shape pages rebuilt by joining the same page of every area or sub-area below it, with every connection point resolved (a decision may change only the Full page)
 - [ ] All diagram pages re-exported; every relative link and anchor still resolves
 - [ ] Committed
 
@@ -136,7 +136,29 @@ Style, on every page: solid lines and borders for decided; dashed for open, exam
 
 **Lettered notes.** Under the Full diagram in `design.md`, explain each letter in a table (`| Note | Meaning |`). Letters restart at A on each level's Full page. When a child's Full content is copied into the level above, its letters get the child's prefix (for example `AUTH-A`) and the level above's table links to the child's table instead of repeating it.
 
-**Each level is built from the same page of the level below.** The top-level Full page puts every area's Full page content side by side, the top-level Stack page every area's Stack page, and the top-level Shape page every area's Shape page. An area's pages do the same with its sub-areas' pages, next to the area's own parts. Each child's content sits in a wrapping box labelled with the child's name and linked to its README. So a reader drills down by opening a child's diagram at the same page, or moves to a less detailed page at the same level.
+### Children are building blocks: connection points
+
+A child (an area, or a sub-area) is drawn so it can be joined to its neighbours. On every page, it shows:
+
+- **Connection points:** each thing outside the child that it connects to, as an *external* box (style in [drawio.md](drawio.md#external-boxes)) named exactly as the owning area names it, with the owner as a prefix: `Backend: Orders API`. The arrow to it is drawn and labelled like any other. If the owner hasn't designed that part yet, name what is needed (`Backend: order lookup`).
+- **The wrapping areas it lives in** (cloud account, network, subnet), named the same way in every child that shares them: `Production VPC`, not `VPC` in one child and `Main network` in another.
+
+Each connection point matches one entry under "Links to other areas" in the child's README, and that entry names the element on both sides.
+
+### Each level joins its children into one diagram
+
+Each page of a level is built from the same page of every child (Full from Full, Stack from Stack, Shape from Shape) plus the level's own parts. The children are **joined, not placed side by side**: the result reads as one system, as if it had been drawn in one go.
+
+1. **Merge shared wrapping areas.** One box per real boundary (account, network, subnet), holding the parts of every child that live in it. The real boundaries win: a child's own grouping becomes a light labelled outline inside them, linked to the child's README, or, where its parts are spread across several boundaries, a label tag on each part.
+2. **Resolve every connection point.** Replace each external box with the real element from the child that owns it, and reattach the arrow to that element. Where the owning child is a sibling at this level, the arrow now runs between two children. Where the owner sits outside this level, the external box stays.
+3. **Keep each element once.** A part two children both show (a shared database, a queue, the users) appears once, with all its arrows.
+4. **Add the level's own parts and connections:** whatever this level decided itself, with its decision IDs.
+5. **Re-lay it out.** Arrange the whole page so connected parts sit near each other and arrows are short. Don't keep each child's layout as a block.
+6. **Simplify for the page.** Stack and Shape follow their own rules after joining: one arrow per relationship, and on Shape, parts that differ only by technology merge, even across children.
+
+**Check before committing:** no external box is left for a part that exists at this level; no element appears twice; every arrow between children matches a "Links to other areas" entry; a child left with no arrows to the rest really is standalone (otherwise a connection point is missing: add it to the child first).
+
+A reader drills down by opening a child's diagram at the same page, or moves to a less detailed page at the same level.
 
 Embed every page in Markdown as an exported SVG, in the area's `design.md` (the top level's go in `Design/README.md`):
 
@@ -168,6 +190,8 @@ How to build, export and check diagrams: [drawio.md](drawio.md).
 | Guessing at missing context (traffic, users, constraints) to make a recommendation | Ask the user, then summarise the answer into `spec.md` |
 | Updating an area but not the top level | Run the roll-up checklist |
 | Drawing the next area before the user asks | Draw only what's decided or asked for |
+| Placing children's diagrams side by side in the level above | Join them: merge shared boundaries, resolve connection points into arrows between children, re-lay out |
+| A child diagram that stops at its own edge | Draw its connection points as external boxes, named as the owning area names them |
 | Writing explanations on a diagram | Mark the spot with a letter on the Full page; explain it in the notes table in `design.md` |
 | Putting technology or extra arrows on the Shape page | Names and one arrow per relationship; merge parts that differ only by technology |
 | Exporting without looking at the render | Export a PNG and read it; fix overlaps before committing |
