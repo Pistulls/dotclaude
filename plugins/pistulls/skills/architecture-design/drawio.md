@@ -4,7 +4,7 @@
 
 Use whichever you have, in this order:
 
-1. **A draw.io MCP server** (tools such as `search_shapes`, `get_drawio_reference`, `create_drawio_file`): look up shape styles, for example AWS icons, before writing cells.
+1. **A draw.io MCP server** (tools such as `search_shapes`, `get_drawio_reference`, `create_diagram`): look up shape styles, for example AWS icons, before writing cells.
 2. **Generate the XML with a short script** when a page has many cells or will be regenerated as decisions change. Keep the script outside the repo (scratch space), and regenerate rather than hand-edit.
 
 A `.drawio` file is plain XML: one `<diagram name="...">` per page (`Full`, `Stack`, `Shape`), each with an `mxGraphModel`. Every page's `<root>` starts with exactly one `<mxCell id="0"/>` and one `<mxCell id="1" parent="0"/>`. When copying cells between pages or files, don't copy these twice: duplicate ids make the export blank.
@@ -73,10 +73,10 @@ DRAWIO=/Applications/draw.io.app/Contents/MacOS/draw.io
 
 ## Checking the render
 
-Before committing, export a PNG to scratch space and look at it:
+Before committing, export a PNG to scratch space (`$SCRATCH`, any folder outside the repo) and look at it:
 
 ```bash
-"$DRAWIO" -x -f png -b 10 -p 1 -o /tmp/full.png Design/frontend/frontend.drawio
+"$DRAWIO" -x -f png -b 10 -p 1 -o "$SCRATCH/full.png" Design/frontend/frontend.drawio
 ```
 
 Look for: labels overlapping lines or other labels, edges crossing icons, text overflowing boxes, empty icons, and a tiny (for example 22x22) image, which means the XML didn't parse.

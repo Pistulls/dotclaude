@@ -1,7 +1,8 @@
 # dotclaude
 
 My personal Claude Code setup: skills, hooks, commands and conventions shared
-across all my repos. It's public so any agent can fetch it, but it's tuned for me.
+across all my repos. It's public so any agent can fetch it, and you're welcome to use or adapt it,
+but it's tuned for me.
 
 ## What's in here
 
@@ -23,7 +24,7 @@ Agents opening the repo will be prompted to install the plugins.
 
 Pull updates with:
 
-```
+```text
 /plugin marketplace update dotclaude
 ```
 
@@ -39,6 +40,10 @@ Part of the `pistulls` plugin. It only acts in pnpm projects (a `pnpm-lock.yaml`
 - **Audits** after pnpm dependency commands and on Stop when dependency files changed. High/critical advisories
   always block. Moderate and lower block only when a fix is installable under `minimumReleaseAge`.
 
+It's a guard rail, not a sandbox: it matches command text, so it catches the usual ways an agent adds or runs a
+package, not a deliberate attempt to get round it. Keep `minimumReleaseAge` and `allowBuilds` in
+`pnpm-workspace.yaml` as the real policy.
+
 Optional per-repo config: copy `templates/pkg-guard.conf` to `.claude/pkg-guard.conf`
 (`dir`, `deny_packages`, `deny_reason`). Needs `jq`, `git` and `pnpm`.
 
@@ -47,7 +52,7 @@ Manual check, from a repo root: `<path-to-dotclaude>/plugins/pistulls/hooks/scri
 ## Set up a machine (every repo, plus global CLAUDE.md)
 
 ```bash
-git clone git@github.com:Pistulls/dotclaude.git ~/Dev/dotclaude
+git clone https://github.com/Pistulls/dotclaude.git ~/Dev/dotclaude
 ~/Dev/dotclaude/install.sh
 ```
 
@@ -61,13 +66,13 @@ Skills are namespaced by the plugin name: `/pistulls:architecture-design`. To tr
 
 ## Layout
 
-```
+```text
 .claude-plugin/marketplace.json   lists the plugins below
 plugins/<name>/
   .claude-plugin/plugin.json      plugin manifest (bump version on changes)
   skills/<skill>/SKILL.md         skills
-  commands/*.md                   slash commands
-  agents/*.md                     subagents
+  commands/*.md                   slash commands (none yet)
+  agents/*.md                     subagents (none yet)
   hooks/hooks.json                hooks; scripts use ${CLAUDE_PLUGIN_ROOT}
 global/CLAUDE.md                  symlinked to ~/.claude/CLAUDE.md by install.sh
 templates/                        files to copy into projects

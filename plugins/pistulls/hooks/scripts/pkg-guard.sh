@@ -22,7 +22,7 @@
 #
 # Per-project config (optional): .claude/pkg-guard.conf at the repo root, `key=value` lines, read
 # as data (never sourced):
-#   dir=Website                    pnpm project dir, relative to the repo root (default: .)
+#   dir=web                        pnpm project dir, relative to the repo root (default: .)
 #   deny_packages=openai|@ai-sdk/[^[:space:]]+
 #                                  ERE of package names `pnpm add/install` may never install
 #   deny_reason=Why they're denied  shown to Claude when a deny_packages match blocks a command
